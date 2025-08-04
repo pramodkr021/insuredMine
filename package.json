@@ -1,0 +1,33 @@
+{
+  "name": "insuredmine_assessment",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "pm2 start src/index.js --name insuredmine",
+    "dev": "concurrently \"pm2 start src/index.js --name insuredmine\" \"node src/workers/monitorCPU.js\"",
+    "stop": "pm2 stop insuredmine",
+    "restart": "pm2 restart insuredmine",
+    "monitor": "node src/workers/monitorCPU.js",
+    "pm2-monitor": "pm2 monit",
+    "logs": "pm2 logs insuredmine",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Pramod Kumar",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "csv-parser": "^3.2.0",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "mongoose": "^8.17.0",
+    "multer": "^2.0.2",
+    "node-cron": "^4.2.1",
+    "os-utils": "^0.0.14",
+    "pm2": "^6.0.8",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}
